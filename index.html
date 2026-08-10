@@ -73,6 +73,7 @@
   .seg.tri>button{flex:1 1 28%}
   .seg button{flex:1;border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);border-radius:11px;padding:11px 6px;font-size:13px;font-weight:600;font-family:'Pretendard';cursor:pointer;transition:.15s}
   .seg button.on{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+  .seg button .sublab{display:block;font-size:10px;font-weight:600;opacity:.72;margin-top:2px;line-height:1.3}
   .row2{display:flex;gap:10px}
   .row2 .field{flex:1}
   .go{width:100%;margin-top:8px;border:none;cursor:pointer;color:#fff;border-radius:14px;padding:17px;font-size:16px;font-weight:800;font-family:'Pretendard';letter-spacing:.02em;transition:transform .08s}
@@ -167,12 +168,12 @@
           <button data-v="수도권비규제">수도권 비규제</button>
           <button data-v="지방">지방(비규제)</button>
         </div>
-        <div class="cap" id="region_desc">규제지역 = 투기과열지구·조정대상지역 (강남·서초·송파·용산 등)</div>
+        <div class="cap" id="region_desc">규제지역 = 투기과열지구·조정대상지역 (서울 25개구 전역 · 과천 · 광명 · 수원 영통·장안·팔달 · 성남시 전역 · 안양 동안 · 용인 수지·기흥 · 의왕 · 하남 · 구리 · 동탄)</div>
       </div>
       <div class="field">
         <label class="lab">주택 보유 상태</label>
         <div class="seg" id="seg_status" style="flex-wrap:wrap">
-          <button data-v="무주택" class="on">무주택자</button>
+          <button data-v="무주택" class="on">무주택자<span class="sublab">생애최초 아님</span></button>
           <button data-v="생애최초">생애최초</button>
           <button data-v="처분1주택">처분<br>조건부<br>1주택</button>
           <button data-v="유주택">유주택<br>(다주택)</button>
@@ -188,8 +189,8 @@
         <div class="conv" id="m_amt_c"></div>
       </div>
       <div class="row2">
-        <div class="field"><label class="lab">대출 기간</label><div class="inwrap"><input type="number" id="m_term" inputmode="numeric" placeholder="30"><span class="unit">년</span></div></div>
-        <div class="field"><label class="lab">금리 <span class="hint">(연)</span></label><div class="inwrap"><input type="number" id="m_rate" inputmode="decimal" placeholder="4.2" step="0.01"><span class="unit">%</span></div></div>
+        <div class="field"><label class="lab">대출 기간</label><div class="inwrap"><input type="number" id="m_term" inputmode="numeric" placeholder="30"><span class="unit">년</span></div><div class="cap">수도권 전체는 최대 30년, 지방은 최대 40년</div></div>
+        <div class="field"><label class="lab">금리 <span class="hint">(연)</span></label><div class="inwrap"><input type="number" id="m_rate" inputmode="decimal" placeholder="5" step="0.01"><span class="unit">%</span></div><div class="cap">알아 본 금리를 적으세요</div></div>
       </div>
       <div class="field">
         <label class="lab">상환 방법</label>
@@ -230,7 +231,7 @@
         <div class="metric"><div class="ml">LTV <span class="badge" id="b_ltv_b"></span></div><div class="mv" id="b_ltv_v"></div><div class="ms" id="b_ltv_s"></div></div>
         <div class="metric"><div class="ml">DSR <span class="badge" id="b_dsr_b"></span></div><div class="mv" id="b_dsr_v"></div><div class="ms" id="b_dsr_s"></div></div>
         <div class="metric full"><div class="ml">월 원리금 상환액 <span class="badge" id="b_pay_b"></span></div><div class="mv" id="b_pay_v"></div><div class="ms" id="b_pay_s"></div></div>
-        <div class="maxcard"><div class="ml">💡 규제 한도까지 최대로 받을 경우</div><div class="mv" id="b_max_v"></div><div class="sub2" id="b_max_s"></div></div>
+        <div class="maxcard"><div class="ml">💡 적어준 조건으로 살 수 있는 최대 집값</div><div class="mv" id="b_max_v"></div><div class="sub2" id="b_max_s"></div></div>
       </div>
       <div class="applied"><div class="at">적용된 규제 기준</div><div id="b_applied"></div></div>
     </div>
@@ -239,7 +240,7 @@
       <span class="nh">시중은행 주담대 계산 기준</span>
       · 6.27 대책, 10.15 주택시장 안정화 대책, 26년 가계부채 관리방안(은행권) 반영.<br>
       · DSR 한도 40%, 스트레스 DSR은 수도권·규제지역 주담대 3.0%(변동100·혼합80·주기40%), 지방 0.75%(100·60·30%) 적용.<br>
-      · 수도권·규제지역은 만기 30년, 가격별 한도(15억↓6억·15~25억4억·25억↑2억), 6개월 내 전입의무 적용.<br>
+      · 수도권 전체(규제·비규제)는 만기 30년(지방 40년), 가격별 한도(15억↓6억·15~25억4억·25억↑2억), 6개월 내 전입의무 적용.<br>
       · 실제 한도는 은행 심사·신용도·기존부채에 따라 달라지며 참고용입니다.
     </div>
   </div>
@@ -277,7 +278,7 @@
           <button data-v="수도권">수도권(비규제)</button>
           <button data-v="지방">지방(비규제)</button>
         </div>
-        <div class="cap">규제지역은 LTV·DTI 10%p 차감(실수요자·생애최초 예외) + 0.1%p 가산금리</div>
+        <div class="cap">규제지역 = 투기과열지구·조정대상지역 (서울 25개구 전역 · 과천 · 광명 · 수원 영통·장안·팔달 · 성남시 전역 · 안양 동안 · 용인 수지·기흥 · 의왕 · 하남 · 구리 · 동탄)<br>규제지역은 LTV·DTI 10%p 차감(실수요자·생애최초 예외) + 0.1%p 가산금리</div>
       </div>
       <div class="field">
         <label class="lab">생애최초 여부</label>
@@ -307,7 +308,7 @@
           <label class="lab">대출 만기</label>
           <select id="bg_term"><option value="10">10년</option><option value="15">15년</option><option value="20">20년</option><option value="30" selected>30년</option><option value="40">40년</option><option value="50">50년</option></select>
         </div>
-        <div class="field"><label class="lab">금리 <span class="hint">(고정·연)</span></label><div class="inwrap"><input type="number" id="bg_rate" inputmode="decimal" placeholder="4.0" step="0.01"><span class="unit">%</span></div></div>
+        <div class="field"><label class="lab">금리 <span class="hint">(고정·연)</span></label><div class="inwrap"><input type="number" id="bg_rate" inputmode="decimal" placeholder="5.15" step="0.01"><span class="unit">%</span></div><div class="cap">아래에 적은 유의사항 확인 후 최종 금리를 입력해주세요</div></div>
       </div>
       <div class="field">
         <label class="lab">상환 방식</label>
@@ -342,7 +343,7 @@
         <div class="metric"><div class="ml">DTI <span class="badge" id="g_dti_b"></span></div><div class="mv" id="g_dti_v"></div><div class="ms" id="g_dti_s"></div></div>
         <div class="metric full"><div class="ml">DSR <span class="hint" style="font-weight:500">(참고지표)</span> <span class="badge" id="g_dsr_b"></span></div><div class="mv" id="g_dsr_v"></div><div class="ms" id="g_dsr_s"></div></div>
         <div class="metric full"><div class="ml">월 원리금 상환액 <span class="badge" id="g_pay_b"></span></div><div class="mv" id="g_pay_v"></div><div class="ms" id="g_pay_s"></div></div>
-        <div class="maxcard"><div class="ml">💡 보금자리론 한도까지 최대로 받을 경우</div><div class="mv" id="g_max_v"></div><div class="sub2" id="g_max_s"></div></div>
+        <div class="maxcard"><div class="ml">💡 적어준 조건으로 살 수 있는 최대 집값</div><div class="mv" id="g_max_v"></div><div class="sub2" id="g_max_s"></div></div>
       </div>
       <div class="applied"><div class="at">적용된 규제 기준</div><div id="g_applied"></div></div>
     </div>
@@ -399,7 +400,7 @@ function equalPrinAnnual(rate,years){return 1/years+rate;}
 /* ===================  시중은행 엔진  ========================= */
 /* ============================================================ */
 bindSeg('seg_region', ()=>{
-  const d={'규제지역':'규제지역 = 투기과열지구·조정대상지역 (강남·서초·송파·용산 등)','수도권비규제':'수도권 중 규제지역으로 지정되지 않은 지역','지방':'수도권 외 비규제지역 (대출한도·만기 제한 없음)'};
+  const d={'규제지역':'규제지역 = 투기과열지구·조정대상지역 (서울 25개구 전역 · 과천 · 광명 · 수원 영통·장안·팔달 · 성남시 전역 · 안양 동안 · 용인 수지·기흥 · 의왕 · 하남 · 구리 · 동탄)','수도권비규제':'수도권 중 규제지역으로 지정되지 않은 지역','지방':'수도권 외 비규제지역 (대출한도·만기 제한 없음)'};
   $('region_desc').textContent=d[segVal('seg_region')];
 });
 ['seg_status','seg_repay','seg_type'].forEach(s=>bindSeg(s));
@@ -429,7 +430,7 @@ $('go_bank').addEventListener('click',()=>{
 
   const capRegion=(region!=='지방');
   const ltv=ltvLimit(region,status), stress=stressOf(region,type);
-  const mTermCap=capRegion?Math.min(mTerm,30):mTerm, stressedMRate=mRate+stress.add;
+  const mTermCap=capRegion?Math.min(mTerm,30):Math.min(mTerm,40), stressedMRate=mRate+stress.add;
   const cStress=cAmt>1e8?0.015:0, cStressed=cRate+cStress;
   const cDSRann=cAmt>0?(cAmt/5+cAmt*cStressed):0;
   const mFactor=repay==='원리금균등'?annuityAnnual(stressedMRate,mTermCap):equalPrinAnnual(stressedMRate,mTermCap);
@@ -444,7 +445,8 @@ $('go_bank').addEventListener('click',()=>{
   if(mAmt>0&&actualLTV>ltv+1e-9) reasons.push('LTV '+(actualLTV*100).toFixed(1)+'% 가 적용 한도 '+(ltv*100).toFixed(0)+'% 를 초과합니다. (현금을 늘리거나 주담대를 줄여야 함)');
   if(capRegion&&mAmt>capWonV+1) reasons.push('주담대가 주택가격별 한도 '+toEokMan(capWonV)+' 을 초과합니다. (매매가 '+toEokMan(price)+' 구간)');
   if(dsr>0.40+1e-9) reasons.push('DSR '+(dsr*100).toFixed(1)+'% 가 은행권 한도 40% 를 초과합니다.');
-  if(capRegion&&mTerm>30) reasons.push('수도권·규제지역 주담대 만기는 최대 30년입니다. 30년 기준으로 계산되었습니다.');
+  if(capRegion&&mTerm>30) reasons.push('수도권(규제·비규제 전체) 주담대 만기는 최대 30년입니다. 30년 기준으로 계산되었습니다.');
+  if(!capRegion&&mTerm>40) reasons.push('지방 주담대 만기는 최대 40년입니다. 40년 기준으로 계산되었습니다.');
   if(capRegion&&cAmt>1e8&&status!=='유주택') reasons.push('1억원 초과 신용대출 보유자는 대출 실행일로부터 1년간 규제지역 내 주택구입이 제한될 수 있습니다.');
   const payFail=(save>0&&payMonthTotal>save+1);
   if(payFail) reasons.push('월 원리금 상환액('+Math.round(payMonthTotal).toLocaleString('ko-KR')+'원)이 월 저축 가능액('+Math.round(save).toLocaleString('ko-KR')+'원)을 초과해 상환여력이 부족합니다.');
@@ -489,7 +491,7 @@ $('go_bank').addEventListener('click',()=>{
   $('b_max_v').textContent=toEokMan(maxPrice);
   $('b_max_s').innerHTML='최대 주담대 <b>'+toEokMan(maxMortgage)+'</b> + 신용 <b>'+toEokMan(cAllowed)+'</b> + 현금 <b>'+toEokMan(cash)+'</b>'+(maxNote?'<br>'+maxNote:'');
   const capTxt=capRegion?toEokMan(priceCapWon(maxPrice,region)):'제한 없음';
-  const rows=[['적용 지역 / 보유상태',region+' · '+(status==='처분1주택'?'처분조건부 1주택':status)],['LTV 한도',(ltv*100).toFixed(0)+'%'],['주담대 최대만기',capRegion?'30년':'제한 없음'],['주담대 가격별 한도',capTxt],['스트레스 금리',(stress.st*100).toFixed(2)+'% × '+type+' '+(stress.pct*100).toFixed(0)+'% = +'+(stress.add*100).toFixed(2)+'%p'],['DSR 산정 금리',(mRate*100).toFixed(2)+'% → '+(stressedMRate*100).toFixed(2)+'%'],['DSR 한도','40% (은행권)'],['신용대출 상환','만기일시(월 이자만) · DSR은 5년 분할 산정']];
+  const rows=[['적용 지역 / 보유상태',region+' · '+(status==='처분1주택'?'처분조건부 1주택':status)],['LTV 한도',(ltv*100).toFixed(0)+'%'],['주담대 최대만기',capRegion?'30년 (수도권 전체)':'40년 (지방)'],['주담대 가격별 한도',capTxt],['스트레스 금리',(stress.st*100).toFixed(2)+'% × '+type+' '+(stress.pct*100).toFixed(0)+'% = +'+(stress.add*100).toFixed(2)+'%p'],['DSR 산정 금리',(mRate*100).toFixed(2)+'% → '+(stressedMRate*100).toFixed(2)+'%'],['DSR 한도','40% (은행권)'],['신용대출 상환','만기일시(월 이자만) · DSR은 5년 분할 산정']];
   $('b_applied').innerHTML=rows.map(r=>'<div class="arow"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
   $('result_bank').scrollIntoView({behavior:'smooth',block:'start'});
 });
